@@ -1,0 +1,15 @@
+- name : import nodejs role
+  ansible.builtin.import_role:
+    name: Common
+    tasks_from: nodejs
+- name : copy mongodb  repo file 
+  ansible.builtin.copy:
+    src: mongo.repo
+    dest: /etc/yum.repos.d/mongo.repo
+- name : install mongodb shell
+  anisble.builtin.dnf:
+    name: mongodb-mongosh
+    state: installed  
+
+- name : Load schema
+  ansible.builtin.shell: mongosh --host mongodb-dev.roboshop.internal </app/db/master-data.js

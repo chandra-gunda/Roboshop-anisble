@@ -10,12 +10,18 @@
   ansible.builtin.dnf:
     name: nodejs
     state: installed
+
 - name : import role app prerequisites
   ansible.builtin.include_role:
     name: Common
     tasks_from: app-prerequisites
+
 - name : install nodejs dependencies
   ansible.builtin.command: npm install
   args:
     chdir: /app 
-    
+- name : import role systemd
+  ansible.builtin.import_role:
+    name: Common
+    tasks_from: systemd 
+  
