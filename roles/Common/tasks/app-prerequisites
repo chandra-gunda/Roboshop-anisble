@@ -1,0 +1,33 @@
+# cp ${component}.service /etc/systemd/sysetm/${component}.service
+# useradd roboshop
+# rm -rf /app
+# mkdir /app
+# curl -o /tmp/${component}.zip  https://roboshop-artifacts.s3.amazonaws.com/${component}-v3.zip
+# cd /app
+# unzip /tmp/${component}.zip
+
+- name : copy ${component} systemd service file
+  ansible.builtin.copy:
+    src: "{{ component }}.service"
+    dest: "/etc/systemd/system/{{ component }}.service"
+- name : create roboshop user
+  ansible.builtin.user:
+    name: roboshop
+    state: present
+- name : remove existing app directory
+  ansible.builtin.file:
+    path: /app
+    state: absent
+- name : create app directory
+  ansible.builtin.file:
+    path: /app
+    state: directory
+- name : download ${component} zip file
+  ansible.builtin.get_url:
+    url: "https://roboshop-artifacts.s3.amazonaws.com/{{ component }}-v3.zip"
+    dest: "/tmp/{{ component }}.zip"  
+- name : unzip ${component} zip file
+  ansible.builtin.unarchive:
+    src: "/tmp/{{ component }}.zip"
+    dest: /app
+    remote_src: yes 

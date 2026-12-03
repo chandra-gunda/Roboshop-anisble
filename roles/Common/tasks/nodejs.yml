@@ -1,0 +1,21 @@
+# dnf module disable nodejs -y
+# dnf module enable nodejs:20 -y
+# dnf install nodejs -y
+# App prerequisites
+# npm install
+
+- name : disable nodejs and enable nodejs version 20
+  ansible.builtin.shell: dnf module disable nodejs -y ; dnf module enable nodejs:20 -y
+- name : install nodejs
+  ansible.builtin.dnf:
+    name: nodejs
+    state: installed
+- name : import role app prerequisites
+  ansible.builtin.include_role:
+    name: Common
+    tasks_from: app-prerequisites
+- name : install nodejs dependencies
+  ansible.builtin.command: npm install
+  args:
+    chdir: /app 
+    
