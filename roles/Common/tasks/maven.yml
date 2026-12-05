@@ -1,0 +1,24 @@
+#dnf install maven -y
+#app prerequisites
+#mvn clean package
+#mv target/${component}-1.0.jar ${component}.jar
+#systemd
+
+- name: install maven
+  ansible.builtin.dnf:
+    name: maven
+    state: Installed
+
+- name: import the app prerequisites
+  ansible.builtin.import_role:
+    name: Common
+    tasks_from: app-prerequisites
+ 
+- name: download the dependencies and package the application
+  ansible.builtin.shell: mvn clean package ; mv target/{{component}}-1.0.jar {{component}}.jar
+  args:
+    chdir: /app
+- name: import the systemd service file
+  ansible.builtin.import_role:
+    name: Common
+    tasks_from: systemd

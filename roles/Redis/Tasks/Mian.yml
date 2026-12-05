@@ -1,0 +1,33 @@
+#dnf module disable redis -y
+#dnf module enable redis:remi-7.0 -y
+#dnf install redis -y
+#sed -i -e 's|127.0.0.1 |0.0.0.0|' -e '/^protected-mode/ c protected-mode no' /etc/redis/redis.conf
+#systemctl enable redis
+#systemctl restart redis
+
+- name: disable and enable the redis version 7.0
+  ansible.builtin.shell: |
+    dnf module disable redis -y
+    dnf module enable redis:remi-7.0 -y
+- name: install redis 
+  ansible.builtin.dnf:
+    name: redis
+    state: Installed
+
+- name: update the redis config file
+  ansible.builtin.replace:
+    path: /etc/redis/redis.conf
+    regexp: '127.0.0.1'
+    replace: '0.0.0.0'
+
+- name: update the redis config file
+  ansible.builtin.replace:
+    path: /etc/redis/redis.conf
+    regexp: '^protected-mode'
+    replace: 'protected-mode no'
+
+- name: enable and restart redis
+  ansible.builtin.systemd:
+    name: redis
+    enabled: yes
+    state: restarted

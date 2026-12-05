@@ -1,0 +1,19 @@
+- name: install the python3 package
+  ansible.builtin.dnf:
+    name:
+      - python3
+      - gcc
+      - python3-devel
+    state: Installed
+- name: import the app prerequisites
+  ansible.builtin.import_role:
+    name: Common
+    tasks_from: app-prerequisites
+- name: download the dependencies and package the application
+  ansible.builtin.shell: python3 -m pip install -r requirements.txt
+  args:
+    chdir: /app
+- name: import the systemd service file
+  ansible.builtin.import_role:
+    name: Common
+    tasks_from: systemd

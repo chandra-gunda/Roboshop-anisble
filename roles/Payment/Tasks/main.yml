@@ -1,0 +1,4 @@
+- name: import the python role
+  ansible.builtin.import_role:
+    name: Python
+    tasks_from: python

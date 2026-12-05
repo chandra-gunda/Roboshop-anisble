@@ -1,0 +1,33 @@
+#dnf install rabbitmq-server -y
+#systemctl enable rabbitmq-server
+#systemctl restart rabbitmq-server
+#
+#rabbitmqctl add_user roboshop roboshop@1
+#rabbitmqctl set_user_tags roboshop administrator 
+#rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
+
+- name: copy the rabbitmq repo file
+  ansible.builtin.copy:
+    src: files/rabbitmq.repo
+    dest: /etc/yum.repos.d/rabbitmq.repo
+
+
+- name: install rabbitmq-server
+  ansible.builtin.dnf:
+    name: rabbitmq-server
+    state: Installed
+- name: enable and restart rabbitmq-server
+  ansible.builtin.systemd:
+    name: rabbitmq-server
+    enabled: yes
+    state: restarted
+
+- name: add the roboshop user
+  ansible.builtin.shell: rabbitmqctl add_user roboshop roboshop@1
+  args:
+    creates: /var/lib/rabbitmq/.erlang.cookie 
+- name: set the user tags
+  ansible.builtin.shell: rabbitmqctl set_user_tags roboshop administrator 
+- name: set the user permissions
+  ansible.builtin.shell: rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
+

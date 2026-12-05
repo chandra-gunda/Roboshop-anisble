@@ -1,0 +1,20 @@
+#if [ -z "$1" ]; then
+# echo please provide the password is missing
+# exit 1
+# fi
+#dnf install mysql-server -y
+#systemctl enable mysqld
+#systemctl restart mysqld
+#mysql_secure_installation --set-root-pass $1
+
+- name : install mysql-server
+  ansible.builtin.dnf:
+    name: mysql-server
+    state: Installed
+- name: enable and restart mysql
+  ansible.builtin.systemd:
+    name: mysqld
+    enabled: yes
+    state: restarted
+- name: set the root password
+  ansible.builtin.shell: mysql_secure_installation --set-root-pass {{ mysql_root_password }}    
