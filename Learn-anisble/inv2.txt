@@ -1,0 +1,8 @@
+#Dynamic inventory
+
+#for suppose we need to get all hostnames form aws cloud
+
+#aws ec2 describe-instance --query 'Reservations[*].Instances[*].PrivateIPAddress' --outpt text >file
+
+#aws ec2 describe-instances \
+ #   --instance-ids i-1234567890abcdef0

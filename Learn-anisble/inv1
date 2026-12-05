@@ -1,0 +1,11 @@
+[prod]
+server1.gsc.online
+server2.gsc.online
+[UAT]
+server11.gsc.online
+server22.gsc.online
+
+# how to use the inv file, command is:
+#$ ansible -i inv1 all --> it will choose the all servers or nodes
+#$ ansible -i inv1 all --list-hosts --> to display what are all hosts in the inevtory file.
+#$ ansible -i inv1 prod --> it will run only that group servers listed in inevtory file.
